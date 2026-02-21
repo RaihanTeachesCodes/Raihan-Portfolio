@@ -28,7 +28,7 @@ jobs:
 
       - name: Build web
         run: |
-          uv run flet build web --yes --verbose
+          uv run flet build web --yes --verbose --base-url /
 
       - name: Create tarball
         run: tar -czf web_build.tar.gz -C build/web .
