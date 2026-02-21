@@ -2,22 +2,17 @@ name: Web Build + Deploy to GitHub Pages
 
 on:
   push:
+    branches: [main]
   pull_request:
-
-  # Allows you to run this workflow manually from the Actions tab of the repository
   workflow_dispatch:
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, does not cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 env:
-  UV_PYTHON: 3.12   # Python version
-
-  # https://docs.flet.dev/reference/environment-variables
-  FLET_CLI_NO_RICH_OUTPUT: 1
+  UV_PYTHON: "3.12"
+  FLET_CLI_NO_RICH_OUTPUT: "1"
 
 jobs:
   build:
@@ -31,13 +26,27 @@ jobs:
       - name: Setup uv
         uses: astral-sh/setup-uv@v6
 
+      # Install Python deps so the `flet` CLI exists
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if [ -f requirements.txt ]; then
+            uv pip install -r requirements.txt
+          elif [ -f pyproject.toml ]; then
+            uv sync
+          else
+            echo "No requirements.txt or pyproject.toml found!"
+            exit 1
+          fi
+
       - name: Build app
         shell: bash
         run: |
-          uv run flet build web --yes --verbose --base-url ${GITHUB_REPOSITORY#*/} --route-url-strategy hash
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          uv run flet build web --yes --verbose --base-url "/${REPO_NAME}/" --route-url-strategy hash
 
       - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v4.0.0
+        uses: actions/upload-pages-artifact@v4
         with:
           path: build/web
           name: web-build-artifact
@@ -45,8 +54,8 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'  # deploy only on push to main
-    needs: build  # wait for the "build" job to get done
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     permissions:
@@ -63,6 +72,6 @@ jobs:
 
       - name: Deploy to GitHub Pages 🚀
         id: deployment
-        uses: actions/deploy-pages@v4.0.5
+        uses: actions/deploy-pages@v4
         with:
           artifact_name: web-build-artifact
