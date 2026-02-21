@@ -48,6 +48,10 @@ Version      : 1.0
         width: 40px;
     }
 
+    .main-menu .mobile-logo .brand-text {
+        font-size: 16px;
+    }
+
     .section-title p {
         padding-right: 50px;
     }
@@ -254,6 +258,10 @@ Version      : 1.0
 
     .main-menu .mobile-logo img {
         width: 40px;
+    }
+
+    .main-menu .mobile-logo .brand-text {
+        font-size: 16px;
     }
 
     .about-social {
@@ -875,6 +883,10 @@ Version      : 1.0
 @media only screen and (max-width: 575px) {
     .main-menu .mobile-logo {
         max-width: 150px;
+    }
+
+    .main-menu .mobile-logo .brand-text {
+        font-size: 14px;
     }
 }
 

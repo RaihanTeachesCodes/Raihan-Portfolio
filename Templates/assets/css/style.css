@@ -927,6 +927,21 @@ html {
     width: 40px;
 }
 
+.main-header .logo .brand-text {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.main-header .logo .brand-text:hover {
+    color: #ffffff;
+}
+
 .main-header .nice-select .current {
     color: white;
 }
@@ -966,6 +981,17 @@ html {
 
 .main-menu .mobile-logo img {
     width: 75px;
+}
+
+.main-menu .mobile-logo .brand-text {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 
@@ -1176,6 +1202,32 @@ html {
     background: -webkit-linear-gradient(#fff, #696969);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+.hero-content .hero-name {
+    font-size: clamp(52px, 7vw, 76px);
+    line-height: 1.05;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+    background: none;
+}
+
+.hero-content .hero-role {
+    font-size: clamp(24px, 3.2vw, 40px);
+    line-height: 1.2;
+    font-weight: 500;
+    margin: 0 0 16px;
+    color: #d9d9d9;
+}
+
+.hero-content .hero-summary {
+    max-width: 820px;
+    margin: 0;
+    font-size: clamp(17px, 2vw, 20px);
+    line-height: 1.45;
+    color: var(--paragraph-color);
 }
 
 .hero-btns {
