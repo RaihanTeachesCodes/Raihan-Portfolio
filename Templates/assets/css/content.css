@@ -25,3 +25,18 @@
 .single-project-link { display: inline-block; margin-top: 20px; }
 .blog-filter-note { margin-bottom: 30px; }
 .blog-filter-note a { color: var(--primary-color); }
+
+/* Every image spot has a fixed shape, so any picture fits the layout (uploads are also cropped to it). */
+.glitch img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.about-image-part img { width: 100%; aspect-ratio: 1000 / 1080; object-fit: cover; }
+.portfolio-box img { aspect-ratio: 3 / 2; object-fit: cover; }
+.single-project-image img { aspect-ratio: 3 / 2; object-fit: cover; max-height: 80vh; }
+.single-image img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.blog-post-box .blog-post-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.single-blog-post-details > img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.single-side-bar > img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+
+/* Company logos: all the same height; dark or white-background logos sit on a white tile. */
+.scroller__inner { align-items: center; }
+.scroller__inner img { height: 40px; width: auto; max-width: 200px; object-fit: contain; }
+.scroller__inner img.logo-tile { height: 64px; padding: 12px 20px; background: #fff; border-radius: 12px; box-sizing: border-box; max-width: 240px; }

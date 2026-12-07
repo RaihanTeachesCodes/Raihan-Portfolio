@@ -8,13 +8,13 @@ import unicodedata
 from functools import wraps
 
 import click
-from flask import (Blueprint, abort, flash, jsonify, redirect, render_template, request, session,
-                   url_for)
+from flask import (Blueprint, abort, flash, jsonify, redirect, render_template, request, send_file,
+                   session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .content import COLLECTIONS, SETTINGS_FIELDS, SETTINGS_GROUPS
 from .db import get_db, get_settings, loads_list, set_settings
-from .media import UploadError, delete_upload, save_image, save_pdf
+from .media import SHAPES, UploadError, delete_upload, logo_needs_tile, original_path, recrop, save_image, save_pdf
 from .sanitize import clean_html
 
 bp = Blueprint("admin", __name__, url_prefix="/admin", cli_group="admin")
@@ -32,7 +32,7 @@ def _csrf_token() -> str:
 
 @bp.app_context_processor
 def inject_csrf():
-    return {"csrf_token": _csrf_token}
+    return {"csrf_token": _csrf_token, "shapes": SHAPES}
 
 
 @bp.before_request
@@ -103,6 +103,13 @@ def set_password_cmd(password):
 
 # ---------- form handling shared by settings and collections ----------
 
+def _json(raw):
+    try:
+        return json.loads(raw) if raw else None
+    except ValueError:
+        return None
+
+
 def slugify(text: str) -> str:
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:80] or "item"
@@ -132,30 +139,47 @@ def process_fields(fields, current: dict, table: str | None = None, item_id=None
         elif kind == "richtext":
             values[name] = clean_html(form.get(name, ""))
         elif kind == "image":
+            shape = SHAPES.get(f.get("shape"))
             upload = files.get(name)
             values[name] = current.get(name, "")
-            if upload and upload.filename:
-                try:
-                    values[name] = save_image(upload)
+            try:
+                if upload and upload.filename:
+                    values[name] = save_image(upload, shape, _json(form.get(f"{name}__crop")))
                     new_files.append(values[name])
                     old_files.append(current.get(name, ""))
-                except UploadError as exc:
-                    errors.append(f"{label}: {exc}")
-            elif form.get(f"{name}__remove"):
-                values[name] = ""
-                old_files.append(current.get(name, ""))
+                elif form.get(f"{name}__remove"):
+                    values[name] = ""
+                    old_files.append(current.get(name, ""))
+                elif current.get(name) and _json(form.get(f"{name}__recrop")):
+                    values[name] = recrop(current[name], shape, _json(form.get(f"{name}__recrop")))
+                    new_files.append(values[name])
+                    old_files.append(current[name])
+            except UploadError as exc:
+                errors.append(f"{label}: {exc}")
         elif kind == "images":
+            shape = SHAPES.get(f.get("shape"))
             keep = loads_list(current.get(name, "[]"))
             removed = set(form.getlist(f"{name}__remove"))
             old_files += [x for x in keep if x in removed]
             keep = [x for x in keep if x not in removed]
-            for upload in files.getlist(name):
-                if upload and upload.filename:
+            recrops = _json(form.get(f"{name}__recrop")) or {}
+            for i, img in enumerate(keep):
+                if isinstance(recrops, dict) and isinstance(recrops.get(img), dict):
                     try:
-                        keep.append(save_image(upload))
-                        new_files.append(keep[-1])
+                        keep[i] = recrop(img, shape, recrops[img])
+                        new_files.append(keep[i])
+                        old_files.append(img)
                     except UploadError as exc:
-                        errors.append(f"{label} ({upload.filename}): {exc}")
+                        errors.append(f"{label}: {exc}")
+            crops = _json(form.get(f"{name}__crops")) or []
+            uploads = [u for u in files.getlist(name) if u and u.filename]
+            for i, upload in enumerate(uploads):
+                crop = crops[i] if isinstance(crops, list) and i < len(crops) else None
+                try:
+                    keep.append(save_image(upload, shape, crop))
+                    new_files.append(keep[-1])
+                except UploadError as exc:
+                    errors.append(f"{label} ({upload.filename}): {exc}")
             values[name] = json.dumps(keep)
         elif kind == "slug":
             values[name] = slugify(form.get(name, "").strip() or form.get("title", ""))
@@ -248,7 +272,7 @@ def upload():
     if not f or not f.filename:
         return jsonify(error="No file"), 400
     try:
-        name = save_image(f, max_side=1600)
+        name = save_image(f)
     except UploadError as exc:
         return jsonify(error=str(exc)), 400
     return jsonify(url=f"/media/{name}")
@@ -259,6 +283,15 @@ def _collection(key):
     if spec is None:
         abort(404)
     return spec
+
+
+@bp.route("/original/<name>")
+def original(name):
+    """Full-size image for the crop tool. Kept private: originals may show what you cropped out."""
+    path = original_path(name)
+    if path is None:
+        abort(404)
+    return send_file(path, mimetype="image/webp", max_age=0)
 
 
 @bp.route("/<key>")
@@ -288,6 +321,8 @@ def edit_item(key, item_id=None):
             for e in errors:
                 flash(e, "error")
         else:
+            if key == "logos" and values.get("image") and values["image"] != current.get("image"):
+                values["tile"] = int(logo_needs_tile(values["image"]))
             cols = list(values)
             if item_id is None:
                 cur = db.execute(f"INSERT INTO {key} ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",

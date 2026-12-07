@@ -1,9 +1,10 @@
 """What the admin can edit. Forms and saving are generated from these definitions."""
 
 
-def F(name, label, type="text", help="", required=False, placeholder=""):
+def F(name, label, type="text", help="", required=False, placeholder="", shape=None):
+    """A form field. `shape` (image fields) names an entry in media.SHAPES: the spot the image appears in."""
     return {"name": name, "label": label, "type": type, "help": help,
-            "required": required, "placeholder": placeholder}
+            "required": required, "placeholder": placeholder, "shape": shape}
 
 
 # ---- site-wide text and pictures (stored in the settings table) ----
@@ -12,12 +13,12 @@ SETTINGS_GROUPS = [
         F("full_name", "Your name", required=True),
         F("role", "Headline / role", required=True),
         F("hero_summary", "Short intro", "textarea"),
-        F("hero_photo", "Homepage photo", "image"),
+        F("hero_photo", "Homepage photo", "image", shape="hero"),
         F("companies_heading", "Heading above company logos"),
     ]),
     ("About page", [
         F("about_intro", "Intro under 'About Me'", "textarea"),
-        F("about_photo", "About photo", "image"),
+        F("about_photo", "About photo", "image", shape="about"),
         F("about_heading", "Big statement", "textarea",
           help="Wrap words in *stars* to highlight them, e.g. turning *business requirements* into ..."),
         F("about_body", "About text", "richtext"),
@@ -30,7 +31,7 @@ SETTINGS_GROUPS = [
         F("projects_intro", "Projects page intro", "textarea"),
         F("blog_heading", "Blog page heading", help="Also used in the menu."),
         F("blog_intro", "Blog page intro", "textarea"),
-        F("author_photo", "Your photo in the blog sidebar", "image"),
+        F("author_photo", "Your photo in the blog sidebar", "image", shape="avatar"),
         F("author_bio", "Short bio in the blog sidebar", "textarea"),
         F("contact_heading", "Contact page heading"),
         F("contact_intro", "Contact page intro", "textarea"),
@@ -71,7 +72,7 @@ COLLECTIONS = {
             F("title", "Title", required=True),
             F("slug", "Web address", "slug", help="Leave empty to make one from the title."),
             F("excerpt", "Summary", "textarea", help="Shown under the title at the top of the post."),
-            F("cover", "Cover image", "image"),
+            F("cover", "Cover image", "image", shape="blog"),
             F("body", "Post", "richtext"),
             F("category", "Category", placeholder="Career"),
             F("eyebrow", "Small heading in the blog list", placeholder="CloudNow Solutions"),
@@ -90,10 +91,10 @@ COLLECTIONS = {
             F("slug", "Web address", "slug", help="Leave empty to make one from the title."),
             F("category", "Category", placeholder="Cloud Migration"),
             F("summary", "Summary", "textarea", help="Shown under the title on the project page."),
-            F("cover", "Cover image", "image"),
+            F("cover", "Cover image", "image", shape="project"),
             F("body", "Description", "richtext",
               help="If empty, clicking the project just enlarges the cover image."),
-            F("gallery", "Gallery images", "images"),
+            F("gallery", "Gallery images", "images", shape="gallery"),
             F("year", "Year"),
             F("client", "Client"),
             F("services", "Services"),
@@ -143,7 +144,10 @@ COLLECTIONS = {
         "columns": [("name", "Company")],
         "fields": [
             F("name", "Company name", required=True),
-            F("image", "Logo", "image", required=True),
+            F("image", "Logo", "image", required=True, shape="logo",
+              help="Empty borders are trimmed automatically. PNG with a transparent background looks best."),
+            F("tile", "Show on a white tile", "checkbox",
+              help="Set automatically when you upload: on for dark logos and logos with a white background."),
             F("sort_order", "Position", "number", help="Lower numbers come first."),
         ],
     },

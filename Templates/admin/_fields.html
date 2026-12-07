@@ -13,25 +13,46 @@
     <input type="hidden" name="{{ f.name }}" value="{{ v }}">
     <div class="editor" data-for="{{ f.name }}"></div>
     {% elif f.type == 'image' %}
-    <div class="image-field">
-        {% if v %}
-        <img src="{{ v|media }}" alt="" class="thumb">
-        <label class="check small"><input type="checkbox" name="{{ f.name }}__remove" value="1"> Remove</label>
-        {% endif %}
-        <input id="f-{{ f.name }}" type="file" name="{{ f.name }}" accept="image/*" {{ 'required' if f.required and not v }}>
-        <span class="hint">{{ 'Choose a file to replace it.' if v else 'JPG, PNG or WebP. It is resized and compressed automatically.' }}</span>
+    {% set shape = shapes.get(f.shape) %}
+    <div class="image-field" data-shape="{{ shape|tojson|forceescape if shape else '' }}" data-name="{{ f.name }}">
+        {% if shape %}<p class="shape-note"><i class="ri-crop-line"></i> Shows {{ shape.where }} as a <b>{{ shape.label }}</b> image.
+            {% if not shape.free %}After choosing a photo you pick which part is shown.{% endif %}</p>{% endif %}
+        <div class="image-row">
+            <img src="{{ v|media if v else '' }}" alt="" class="thumb{{ ' thumb-logo' if shape and shape.logo }}" {{ 'hidden' if not v }}>
+            <div class="image-actions">
+                <input id="f-{{ f.name }}" type="file" name="{{ f.name }}" accept="image/*" {{ 'required' if f.required and not v }}>
+                {% if v %}
+                <button type="button" class="btn small js-recrop" data-src="{{ url_for('admin.original', name=v) }}"><i class="ri-crop-line"></i> Adjust crop</button>
+                <label class="check small"><input type="checkbox" name="{{ f.name }}__remove" value="1"> Remove image</label>
+                {% endif %}
+            </div>
+        </div>
+        <input type="hidden" name="{{ f.name }}__crop" value="">
+        <input type="hidden" name="{{ f.name }}__recrop" value="">
+        <span class="hint">JPG, PNG or WebP. It is cropped, resized and compressed automatically.</span>
     </div>
     {% elif f.type == 'images' %}
+    {% set shape = shapes.get(f.shape) %}
     {% set imgs = v|fromjson %}
-    {% if imgs %}
-    <div class="gallery">
-        {% for img in imgs %}
-        <label class="gallery-item"><img src="{{ img|media }}" alt=""><span><input type="checkbox" name="{{ f.name }}__remove" value="{{ img }}"> Remove</span></label>
-        {% endfor %}
+    <div class="images-field" data-shape="{{ shape|tojson|forceescape if shape else '' }}" data-name="{{ f.name }}">
+        {% if shape %}<p class="shape-note"><i class="ri-crop-line"></i> Each image shows {{ shape.where }} as a <b>{{ shape.label }}</b> image. You pick the part shown for each one.</p>{% endif %}
+        {% if imgs %}
+        <div class="gallery">
+            {% for img in imgs %}
+            <div class="gallery-item">
+                <img src="{{ img|media }}" alt="" data-img="{{ img }}">
+                <button type="button" class="btn small js-recrop" data-src="{{ url_for('admin.original', name=img) }}" data-img="{{ img }}"><i class="ri-crop-line"></i> Adjust</button>
+                <label class="check small"><input type="checkbox" name="{{ f.name }}__remove" value="{{ img }}"> Remove</label>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="gallery new-previews"></div>
+        <input id="f-{{ f.name }}" type="file" name="{{ f.name }}" accept="image/*" multiple>
+        <input type="hidden" name="{{ f.name }}__crops" value="">
+        <input type="hidden" name="{{ f.name }}__recrop" value="">
+        <span class="hint">You can pick several images at once; they are added to the end.</span>
     </div>
-    {% endif %}
-    <input id="f-{{ f.name }}" type="file" name="{{ f.name }}" accept="image/*" multiple>
-    <span class="hint">You can pick several images at once; they are added to the end.</span>
     {% elif f.type == 'number' %}
     <input id="f-{{ f.name }}" type="number" name="{{ f.name }}" value="{{ v }}" {{ 'required' if f.required }}>
     {% elif f.type == 'date' %}

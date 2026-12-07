@@ -81,6 +81,7 @@ CREATE TABLE IF NOT EXISTS logos (
     id         INTEGER PRIMARY KEY,
     name       TEXT NOT NULL DEFAULT '',
     image      TEXT NOT NULL DEFAULT '',
+    tile       INTEGER NOT NULL DEFAULT 0,
     sort_order INTEGER NOT NULL DEFAULT 0
 );
 """
@@ -123,6 +124,7 @@ def init_db(app):
             conn = get_db()
             conn.execute("PRAGMA journal_mode = WAL")
             conn.executescript(SCHEMA)
+            _migrate(conn)
             seeded = conn.execute("SELECT 1 FROM settings WHERE key = 'seeded'").fetchone()
             if not seeded:
                 from .seed import seed
@@ -131,6 +133,26 @@ def init_db(app):
                 conn.execute("INSERT INTO settings (key, value) VALUES ('seeded', '1')")
             conn.commit()
             close_db()
+
+
+def _migrate(conn):
+    """Bring databases made by older versions up to date."""
+    logo_cols = {r["name"] for r in conn.execute("PRAGMA table_info(logos)")}
+    if "tile" not in logo_cols:
+        from .media import SHAPES, UploadError, delete_upload, logo_needs_tile, recrop
+
+        conn.execute("ALTER TABLE logos ADD COLUMN tile INTEGER NOT NULL DEFAULT 0")
+        for row in conn.execute("SELECT id, image FROM logos").fetchall():
+            image = row["image"]
+            try:  # logos uploaded before trimming existed: cut away their empty borders
+                trimmed = recrop(image, SHAPES["logo"], None)
+            except UploadError:
+                trimmed = None
+            if trimmed:
+                conn.execute("UPDATE logos SET image = ? WHERE id = ?", (trimmed, row["id"]))
+                delete_upload(image)
+                image = trimmed
+            conn.execute("UPDATE logos SET tile = ? WHERE id = ?", (int(logo_needs_tile(image)), row["id"]))
 
 
 # ---- settings (simple key/value content) ----

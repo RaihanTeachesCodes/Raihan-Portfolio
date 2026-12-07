@@ -14,8 +14,8 @@ On first start the app fills the database with the content the static site used 
 ## Deploying
 
 - **First time with the admin:** push to `main`, then run `sudo bash /opt/portfolio/deploy/first-deploy.sh` on the server.
-- **After that:** push to `main`. The GitHub Action (`.github/workflows/main.yml`) pulls, installs requirements and restarts the app.
-  Its `SSH_HOST` secret must point at this server.
+- **After that:** push to `main`, then run `sudo bash /opt/portfolio/deploy/update.sh` on the server. (Or let the GitHub Action do it: it (`.github/workflows/main.yml`) pulls, installs requirements and restarts the app.
+  its `SSH_HOST` secret must point at this server.)
 
 ## Admin password
 

@@ -1,5 +1,5 @@
 {% extends "admin/base.html" %}
-{% from "admin/_fields.html" import field %}
+{% from "admin/_fields.html" import field with context %}
 {% block title %}{{ 'Edit' if item_id else 'New' }} {{ spec.singular }}{% endblock %}
 {% block content %}
 <div class="head">

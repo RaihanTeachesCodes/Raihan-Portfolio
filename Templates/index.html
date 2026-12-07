@@ -44,7 +44,7 @@
                 <div class="company-list">
                     <div class="scroller" data-direction="left" data-speed="slow">
                         <div class="scroller__inner">
-                            {% for logo in logos %}<img src="{{ logo.image|media }}" alt="{{ logo.name }}" />
+                            {% for logo in logos %}<img src="{{ logo.image|media }}" alt="{{ logo.name }}"{% if logo.tile %} class="logo-tile"{% endif %} />
                             {% endfor %}
                         </div>
                     </div>

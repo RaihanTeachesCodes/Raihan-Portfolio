@@ -16,7 +16,7 @@ tar czf "$BACKUP/opt-portfolio.tgz" --exclude=.venv -C /opt portfolio
 echo "== Getting the latest code from GitHub (main branch)"
 git -C "$APP" fetch origin
 git -C "$APP" reset --hard origin/main
-"$APP/.venv/bin/pip" install -q -r "$APP/requirements.txt"
+"$APP/.venv/bin/pip" install --progress-bar on -r "$APP/requirements.txt" | grep -v "^Requirement already satisfied" || true
 
 echo "== Installing the service file (content stored in /var/lib/portfolio)"
 cp "$APP/deploy/portfolio.service" /etc/systemd/system/portfolio.service
