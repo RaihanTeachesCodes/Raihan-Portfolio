@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h1>Hi {{ (s.full_name or '').split(' ')[0] }} 👋</h1>
+<p class="muted">Everything you change here goes live on the site as soon as you save.</p>
+
+<div class="tiles">
+    <a class="tile accent" href="{{ url_for('admin.edit_item', key='posts') }}"><i class="ri-add-line"></i><b>Write a blog post</b></a>
+    <a class="tile" href="{{ url_for('admin.cv') }}"><i class="ri-upload-2-line"></i><b>Upload a new CV</b></a>
+    <a class="tile" href="{{ url_for('admin.edit_item', key='projects') }}"><i class="ri-folder-add-line"></i><b>Add a project</b></a>
+    <a class="tile" href="{{ url_for('admin.settings') }}"><i class="ri-image-edit-line"></i><b>Change text &amp; photos</b></a>
+</div>
+
+<h2>Content</h2>
+<table class="table">
+    {% for key, spec in collections.items() %}
+    <tr>
+        <td><a href="{{ url_for('admin.list_items', key=key) }}">{{ spec.label }}</a></td>
+        <td class="num">{{ counts[key] }}{% if key == 'posts' and drafts %} <span class="pill">{{ drafts }} draft{{ 's' if drafts > 1 }}</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

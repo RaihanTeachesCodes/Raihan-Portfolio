@@ -1,0 +1,27 @@
+/* Styles for text written in the admin editor (blog posts, project descriptions, about text). */
+.rich-text p { margin-bottom: 18px; }
+.rich-text h2 { font-size: 32px; padding: 20px 0 10px; color: var(--white-color); }
+.rich-text h3 { font-size: 24px; padding: 14px 0 8px; color: var(--white-color); }
+.rich-text h4 { font-size: 20px; padding: 10px 0 6px; color: var(--white-color); }
+.rich-text ul, .rich-text ol { margin: 0 0 18px 22px; padding: 0; }
+.rich-text ul li { list-style: disc; margin-bottom: 6px; }
+.rich-text ol li { list-style: decimal; margin-bottom: 6px; }
+.rich-text a { color: var(--primary-color); text-decoration: underline; }
+.rich-text img { width: 100%; height: auto; border-radius: 12px; margin: 10px 0 20px; }
+.rich-text blockquote { margin: 10px 0 24px; }
+.rich-text pre, .rich-text code {
+    background: var(--lighter-color); color: #e6e6e6; border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px;
+}
+.rich-text pre { padding: 16px 18px; overflow-x: auto; margin-bottom: 20px; }
+.rich-text code { padding: 2px 6px; }
+.rich-text pre code { padding: 0; background: none; }
+
+/* The template coloured these links black on the dark background. */
+.next-previews-button-design a { color: var(--white-color); }
+.next-previews-button-design a:hover { color: var(--primary-color); }
+.next-previews-button-design .pull-right { float: right; }
+
+.single-project-link { display: inline-block; margin-top: 20px; }
+.blog-filter-note { margin-bottom: 30px; }
+.blog-filter-note a { color: var(--primary-color); }

@@ -1,2 +1,4 @@
-Flask
-flet
+Flask>=3.1,<4
+gunicorn>=23
+Pillow>=11
+nh3>=0.2.17

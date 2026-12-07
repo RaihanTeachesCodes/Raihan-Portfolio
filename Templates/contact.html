@@ -1,255 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
+{% block title %}Contact | {{ s.page_title }}{% endblock %}
 
-<head>
-    <!-- META -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portfolio of Raihan Insan Habibi, Azure Cloud Administrator and IT System Administrator.">
-    <meta name="keywords" content="Raihan Insan Habibi, Azure, Microsoft 365, Intune, Entra ID, cloud administrator, portfolio">
-    <meta name="author" content="Raihan Insan Habibi">
-    <!-- PAGE TITLE -->
-    <title>Raihan Insan Habibi | Cloud Portfolio</title>
-    <!-- FAVICON ICON -->
-    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon" />
-    <!-- ALL GOOGLE FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
-    <!-- BOOTSTRAP CSS -->
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
-    <!-- FONT AWESOME CSS -->
-    <link rel="stylesheet" href="assets/fonts/remixicon.css" />
-    <!-- MAGNIFIC CSS -->
-    <link rel="stylesheet" href="assets/css/magnific-popup.css">
-    <!-- NICE SELECT CSS -->
-    <link rel="stylesheet" href="assets/css/nice-select.min.css" />
-    <!-- ANIMATE CSS -->
-    <link rel="stylesheet" href="assets/css/animate.min.css" />
-    <!-- SLICK CSS -->
-    <link rel="stylesheet" href="assets/css/slick.min.css" />
-    <!-- SPACING CSS -->
-    <link rel="stylesheet" href="assets/css/spacing.css" />
-    <!-- MAIN STYLE CSS -->
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <!-- RESPONSIVE CSS -->
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-</head>
-
-<body>
-    <!-- START PRELOADER AREA-->
-    <div class="preloader">
-        <svg viewbox="0 0 1000 1000" preserveaspectratio="none">
-            <path id="preloaderSvg" d="M0,1005S175,995,500,995s500,5,500,5V0H0Z"></path>
-        </svg>
-        <div class="preloader-heading">
-            <div class="load-text">
-                <span>L</span>
-                <span>o</span>
-                <span>a</span>
-                <span>d</span>
-                <span>i</span>
-                <span>n</span>
-                <span>g</span>
+{% block content %}
+<section class="single-page-hero-area">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <h2>{{ s.contact_heading }}</h2>
+                <p>{{ s.contact_intro }}</p>
             </div>
         </div>
     </div>
-    <!-- END PRELOADER AREA -->
-    <!-- START MAGIC CURSOR AND BALL AREA-->
-    <div id="magic-cursor">
-        <div id="ball"></div>
-    </div>
-    <div id="magic-cursor">
-        <div id="ball"></div>
-    </div>
-    <!-- / END MAGIC CURSOR AND BALL AREA-->
-    <!-- START MENU DESIGN AREA -->
-    <header class="main-header">
-        <div class="header-upper">
-            <div class="container">
-                <div class="header-inner d-flex align-items-center">
-                    <!-- START LOGO DESIGN AREA -->
-                    <div class="logo-outer">
-                        <div class="logo">
-                            <a href="index.html" class="brand-text">Raihan Portfolio</a>
-                        </div>
-                    </div>
-                    <!-- / END LOGO DESIGN AREA -->
-                    <!-- START NAV DESIGN AREA -->
-                    <div class="nav-outer clearfix mx-auto">
-                        <!-- Main Menu -->
-                        <nav class="main-menu navbar-expand-lg">
-                            <div class="navbar-header">
-                                <div class="mobile-logo"><a href="index.html" class="brand-text">Raihan Portfolio</a></div>
-                                <!-- Toggle Button -->
-                                <button type="button" class="navbar-toggle" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                </button>
+</section>
+<section id="contact" class="contact-area">
+    <div class="container">
+        <div class="container-inner">
+            <div class="row">
+                <div class="col-lg-12">
+                    <ul class="extra-skills wow fadeInUp delay-0-2s pb-30">
+                        {% if s.location %}<li><i class="ri-building-2-line"></i>Location: {{ s.location }}</li>{% endif %}
+                        {% if s.phone %}<li><i class="ri-headphone-line"></i>Phone: <a href="tel:{{ s.phone|tel }}">{{ s.phone }}</a></li>{% endif %}
+                        {% if s.email %}<li><i class="ri-mail-open-line"></i>Email: <a href="mailto:{{ s.email }}">{{ s.email }}</a></li>{% endif %}
+                        {% if s.linkedin_url %}<li><i class="ri-linkedin-fill"></i>LinkedIn: <a href="{{ s.linkedin_url }}" target="_blank" rel="noopener">{{ s.linkedin_url|bare_url }}</a></li>{% endif %}
+                        {% if s.github_url %}<li><i class="ri-github-line"></i>GitHub: <a href="{{ s.github_url }}" target="_blank" rel="noopener">{{ s.github_url|bare_url }}</a></li>{% endif %}
+                    </ul>
+                    {% if s.formspree_url %}
+                    <div class="contact-form contact-form-area wow fadeInUp delay-0-4s">
+                        <form id="contactForm" class="contactForm" name="contactForm" action="{{ s.formspree_url }}" method="post">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="name">Full Name</label>
+                                        <input type="text" id="name" name="name" class="form-control" value="" placeholder="Steve Milner" required="" data-error="Please enter your Name" />
+                                        <label for="name" class="for-icon"><i class="far fa-user"></i></label>
+                                        <div class="help-block with-errors"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" name="email" class="form-control" value="" placeholder="name@email.com" required="" data-error="Please enter your Email" />
+                                        <label for="email" class="for-icon"><i class="far fa-envelope"></i></label>
+                                        <div class="help-block with-errors"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="message">Your Message</label>
+                                        <textarea name="message" id="message" class="form-control" rows="4" placeholder="Write Your message" required="" data-error="Please Write your Message"></textarea>
+                                        <div class="help-block with-errors"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group mb-0">
+                                        <button type="submit" class="theme-btn">
+                                            Send Me Message <i class="ri-mail-line"></i>
+                                        </button>
+                                        <div id="msgSubmit" class="hidden"></div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="navbar-collapse collapse">
-                                <ul class="navigation clearfix">
-                                    <li><a class="nav-link-click" href="index.html">Home</a></li>
-                                    <li><a class="nav-link-click" href="about.html">About</a></li>
-                                    <li><a class="nav-link-click" href="projects.html">Projects</a></li>
-                                    <li><a class="nav-link-click" href="blog.html">Insights</a></li>
-                                    <li><a class="nav-link-click" href="contact.html">Contact</a></li>
-                                </ul>
-                            </div>
-                        </nav>
-                        <!-- / END NAV DESIGN AREA -->
+                        </form>
                     </div>
-                    <div class="about-social text-center">
-                        <ul>
-                            <li><a href="mailto:Raihanhabibi2002@gmail.com"><i class="ri-mail-line"></i></a></li>
-                            <li><a href="tel:+62882001143840"><i class="ri-phone-line"></i></a></li>
-                            <li><a href="https://www.linkedin.com/in/raihaninsanhabibi/" target="_blank"><i class="ri-linkedin-fill"></i></a></li>
-                            <li><a href="https://github.com/RaihanTeachesCodes" target="_blank"><i class="ri-github-line"></i></a></li>
-                        </ul>
-                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
-    </header>
-    <!-- / END MENU DESIGN AREA -->
-    <!-- START MENU DESIGN AREA -->
-    <div id="smooth-wrapper">
-        <div id="smooth-content">
-            <main class="main-bg o-hidden">
-                <!-- START HEADER DESIGN AREA -->
-                <section class="single-page-hero-area">
-                    <div class="container">
-                        <div class="row align-items-center">
-                            <div class="col-lg-12">
-                                <h2>Contact Raihan</h2>
-                                <p>I am open to cloud administration, Microsoft 365 projects, migration support, and IT operations roles.</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- / END HEADER DESIGN AREA -->
-                <!-- START CONTACT DESIGN AREA -->
-                <section id="contact" class="contact-area">
-                    <div class="container">
-                        <div class="container-inner">
-                            <div class="row">
-                                <!-- START CONTACT FORM DESIGN AREA -->
-                                <div class="col-lg-12">
-                                    <ul class="extra-skills wow fadeInUp delay-0-2s pb-30">
-                                        <li><i class="ri-building-2-line"></i>Location: Surabaya, Indonesia</li>
-                                        <li><i class="ri-headphone-line"></i>Phone: +62 882-0011-43840</li>
-                                        <li><i class="ri-mail-open-line"></i>Email: Raihanhabibi2002@gmail.com</li>
-                                        <li><i class="ri-linkedin-fill"></i>LinkedIn: linkedin.com/in/raihaninsanhabibi</li>
-                                        <li><i class="ri-github-line"></i>GitHub: github.com/RaihanTeachesCodes</li>
-                                    </ul>
-                                    <div class="contact-form contact-form-area wow fadeInUp delay-0-4s">
-                                        <form id="contactForm" class="contactForm" name="contactForm" action="https://formspree.io/f/xqedypkj" method="post">
-                                            <div class="row">
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="name">Full Name</label>
-                                                        <input type="text" id="name" name="name" class="form-control" value="" placeholder="Steve Milner" required="" data-error="Please enter your Name" />
-                                                        <label for="name" class="for-icon"><i class="far fa-user"></i></label>
-                                                        <div class="help-block with-errors"></div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="email">Email Address</label>
-                                                        <input type="email" id="email" name="email" class="form-control" value="" placeholder="name@email.com" required="" data-error="Please enter your Email" />
-                                                        <label for="email" class="for-icon"><i class="far fa-envelope"></i></label>
-                                                        <div class="help-block with-errors"></div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-12">
-                                                    <div class="form-group">
-                                                        <label for="message">Your Message</label>
-                                                        <textarea name="message" id="message" class="form-control" rows="4" placeholder="Write Your message" required="" data-error="Please Write your Message"></textarea>
-                                                        <div class="help-block with-errors"></div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-12">
-                                                    <div class="form-group mb-0">
-                                                        <button type="submit" class="theme-btn">
-                                                            Send Me Message <i class="ri-mail-line"></i>
-                                                        </button>
-                                                        <div id="msgSubmit" class="hidden"></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                                <!-- / END CONTACT FORM DESIGN AREA -->
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- / END CONTACT DESIGN AREA -->
-                <!-- START FOOTER DESIGN AREA -->
-                <footer class="main-footer">
-                    <div class="footer-bottom pt-50 pb-40">
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-lg-12 text-center">
-                                    <div class="copyright-text">
-                                        <p>
-                                            &copy;Copyright <a href="index.html">Raihan Insan Habibi</a> All
-                                            Rights Reserved.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </footer>
-            </main>
-        </div>
     </div>
-    <!-- / END FOOTER DESIGN AREA -->
-    <!-- START SCROOL UP DESIGN AREA -->
-    <div class="progress-wrap cursor-pointer">
-        <i class="ri-arrow-up-s-line"></i>
-        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
-            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
-        </svg>
-    </div>
-    <!-- / END SCROOL UP DESIGN AREA -->
-    <!-- JQUERY JS -->
-    <script src="assets/js/jquery-3.6.0.min.js"></script>
-    <!-- BOOTSTRAP JS-->
-    <script src="assets/js/bootstrap.min.js"></script>
-    <!-- APPEAR JS -->
-    <script src="assets/js/appear.min.js"></script>
-    <!-- MAGNIFICANT JS -->
-    <script src="assets/js/jquery.magnific-popup.min.js"></script>
-    <!-- SLICK JS-->
-    <script src="assets/js/slick.min.js"></script>
-    <!-- GSAP AND LOCOMOTIV JS-->
-    <script src="assets/js/gsap.min.js"></script>
-    <script src="assets/js/ScrollSmoother.min.js"></script>
-    <script src="assets/js/ScrollTrigger.min.js"></script>
-    <script src="assets/js/smoother-script.js"></script>
-    <!-- NICE SELECT JS-->
-    <script src="assets/js/jquery.nice-select.min.js"></script>
-    <!-- IMAGE LOADER JS-->
-    <script src="assets/js/imagesloaded.pkgd.min.js"></script>
-    <!-- ISOTOPE JS-->
-    <script src="assets/js/isotope.pkgd.min.js"></script>
-    <!--  WOW ANIMATION JS-->
-    <script src="assets/js/wow.min.js"></script>
-    <!-- SCRIPT JS-->
-    <script src="assets/js/script.js"></script>
-</body>
-
-</html>
-
-
+</section>
+{% endblock %}

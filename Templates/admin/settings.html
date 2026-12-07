@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% from "admin/_fields.html" import field %}
+{% block title %}Site text & photos{% endblock %}
+{% block content %}
+<h1>Site text &amp; photos</h1>
+<form method="post" enctype="multipart/form-data" class="form">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {% for title, fields in groups %}
+    <fieldset>
+        <legend>{{ title }}</legend>
+        {% for f in fields %}{{ field(f, data) }}{% endfor %}
+    </fieldset>
+    {% endfor %}
+    <div class="actions sticky">
+        <button class="btn primary">Save changes</button>
+    </div>
+</form>
+{% endblock %}

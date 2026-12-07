@@ -1,393 +1,112 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
+{% block title %}About | {{ s.page_title }}{% endblock %}
 
-<head>
-    <!-- META -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portfolio of Raihan Insan Habibi, Azure Cloud Administrator and IT System Administrator.">
-    <meta name="keywords" content="Raihan Insan Habibi, Azure, Microsoft 365, Intune, Entra ID, cloud administrator, portfolio">
-    <meta name="author" content="Raihan Insan Habibi">
-    <!-- PAGE TITLE -->
-    <title>Raihan Insan Habibi | Cloud Portfolio</title>
-    <!-- FAVICON ICON -->
-    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon" />
-    <!-- ALL GOOGLE FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
-    <!-- BOOTSTRAP CSS -->
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
-    <!-- FONT AWESOME CSS -->
-    <link rel="stylesheet" href="assets/fonts/remixicon.css" />
-    <!-- MAGNIFIC CSS -->
-    <link rel="stylesheet" href="assets/css/magnific-popup.css">
-    <!-- NICE SELECT CSS -->
-    <link rel="stylesheet" href="assets/css/nice-select.min.css" />
-    <!-- ANIMATE CSS -->
-    <link rel="stylesheet" href="assets/css/animate.min.css" />
-    <!-- SLICK CSS -->
-    <link rel="stylesheet" href="assets/css/slick.min.css" />
-    <!-- SPACING CSS -->
-    <link rel="stylesheet" href="assets/css/spacing.css" />
-    <!-- MAIN STYLE CSS -->
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <!-- RESPONSIVE CSS -->
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-</head>
-
-<body>
-    <!-- START PRELOADER AREA-->
-    <div class="preloader">
-        <svg viewbox="0 0 1000 1000" preserveaspectratio="none">
-            <path id="preloaderSvg" d="M0,1005S175,995,500,995s500,5,500,5V0H0Z"></path>
-        </svg>
-        <div class="preloader-heading">
-            <div class="load-text">
-                <span>L</span>
-                <span>o</span>
-                <span>a</span>
-                <span>d</span>
-                <span>i</span>
-                <span>n</span>
-                <span>g</span>
+{% block content %}
+<section class="single-page-hero-area">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <h2>About Me</h2>
+                <p>{{ s.about_intro }}</p>
             </div>
         </div>
-    </div>
-    <!-- END PRELOADER AREA -->
-    <!-- START MAGIC CURSOR AND BALL AREA-->
-    <div id="magic-cursor">
-        <div id="ball"></div>
-    </div>
-    <div id="magic-cursor">
-        <div id="ball"></div>
-    </div>
-    <!-- / END MAGIC CURSOR AND BALL AREA-->
-    <!-- START MENU DESIGN AREA -->
-    <header class="main-header">
-        <div class="header-upper">
-            <div class="container">
-                <div class="header-inner d-flex align-items-center">
-                    <!-- START LOGO DESIGN AREA -->
-                    <div class="logo-outer">
-                        <div class="logo">
-                            <a href="index.html" class="brand-text">Raihan Portfolio</a>
-                        </div>
+        {% if stats %}
+        <div class="row">
+            {% for st in stats %}
+            <div class="col-6 col-lg-3">
+                <div class="hero-counter-area wow fadeInUp delay-0-4s">
+                    <div class="counter-item counter-text-wrap">
+                        <span class="count-text plus" data-speed="3000" data-stop="{{ st.number }}">0</span>
+                        <span class="counter-title">{{ st.label }}</span>
                     </div>
-                    <!-- / END LOGO DESIGN AREA -->
-                    <!-- START NAV DESIGN AREA -->
-                    <div class="nav-outer clearfix mx-auto">
-                        <!-- Main Menu -->
-                        <nav class="main-menu navbar-expand-lg">
-                            <div class="navbar-header">
-                                <div class="mobile-logo"><a href="index.html" class="brand-text">Raihan Portfolio</a></div>
-                                <!-- Toggle Button -->
-                                <button type="button" class="navbar-toggle" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                </button>
-                            </div>
-                            <div class="navbar-collapse collapse">
-                                <ul class="navigation clearfix">
-                                    <li><a class="nav-link-click" href="index.html">Home</a></li>
-                                    <li><a class="nav-link-click" href="about.html">About</a></li>
-                                    <li><a class="nav-link-click" href="projects.html">Projects</a></li>
-                                    <li><a class="nav-link-click" href="blog.html">Insights</a></li>
-                                    <li><a class="nav-link-click" href="contact.html">Contact</a></li>
-                                </ul>
-                            </div>
-                        </nav>
-                        <!-- / END NAV DESIGN AREA -->
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section id="about" class="about-area">
+    <div class="container">
+        <div class="container-inner">
+            <div class="row align-items-center">
+                <div class="col-lg-5">
+                    {% if s.about_photo %}
+                    <div class="about-image-part wow fadeInUp delay-0-3s">
+                        <img src="{{ s.about_photo|media }}" alt="{{ s.full_name }}" />
                     </div>
-                    <div class="about-social text-center">
-                        <ul>
-                            <li><a href="mailto:Raihanhabibi2002@gmail.com"><i class="ri-mail-line"></i></a></li>
-                            <li><a href="tel:+62882001143840"><i class="ri-phone-line"></i></a></li>
-                            <li><a href="https://www.linkedin.com/in/raihaninsanhabibi/" target="_blank"><i class="ri-linkedin-fill"></i></a></li>
-                            <li><a href="https://github.com/RaihanTeachesCodes" target="_blank"><i class="ri-github-line"></i></a></li>
-                        </ul>
+                    {% endif %}
+                </div>
+                <div class="col-lg-7">
+                    <div class="about-content-part wow fadeInUp delay-0-5s">
+                        <h2>{{ s.about_heading|highlight }}</h2>
+                        <div class="rich-text">{{ s.about_body|safe }}</div>
                     </div>
                 </div>
             </div>
         </div>
-    </header>
-    <!-- / END MENU DESIGN AREA -->
-    <!-- START MENU DESIGN AREA -->
-    <div id="smooth-wrapper">
-        <div id="smooth-content">
-            <main class="main-bg o-hidden">
-                <!-- START HEADER DESIGN AREA -->
-                <section class="single-page-hero-area">
-                    <div class="container">
-                        <div class="row align-items-center">
-                            <div class="col-lg-12">
-                                <h2>About Me</h2>
-                                <p>Cloud-focused IT professional with 3+ years of experience across Microsoft 365 administration, cloud support, migration, and enterprise operations.</p>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <!-- START COUNTER DESIGN AREA -->
-                            <div class="col-6 col-lg-3">
-                                <div class="hero-counter-area wow fadeInUp delay-0-4s">
-                                    <div class="counter-item counter-text-wrap">
-                                        <span class="count-text plus" data-speed="3000" data-stop="3">0</span>
-                                        <span class="counter-title">Years Of Experience</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- / END COUNTER DESIGN AREA -->
-                            <!-- START COUNTER DESIGN AREA -->
-                            <div class="col-6 col-lg-3">
-                                <div class="hero-counter-area wow fadeInUp delay-0-4s">
-                                    <div class="counter-item counter-text-wrap">
-                                        <span class="count-text plus" data-speed="3000" data-stop="1000">0</span>
-                                        <span class="counter-title">Users Supported</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- / END COUNTER DESIGN AREA -->
-                            <!-- START COUNTER DESIGN AREA -->
-                            <div class="col-6 col-lg-3">
-                                <div class="hero-counter-area wow fadeInUp delay-0-4s">
-                                    <div class="counter-item counter-text-wrap">
-                                        <span class="count-text plus" data-speed="3000" data-stop="90">0</span>
-                                        <span class="counter-title">SLA Maintained (Percent)</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- / END COUNTER DESIGN AREA -->
-                            <!-- START COUNTER DESIGN AREA -->
-                            <div class="col-6 col-lg-3">
-                                <div class="hero-counter-area wow fadeInUp delay-0-4s">
-                                    <div class="counter-item counter-text-wrap">
-                                        <span class="count-text plus" data-speed="3000" data-stop="24">0</span>
-                                        <span class="counter-title">Support Coverage (Hours)</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- / END COUNTER DESIGN AREA -->
-                        </div>
+    </div>
+</section>
+
+{% if experience %}
+<div class="resume-area" id="resume">
+    <div class="container">
+        <div class="container-inner">
+            <div class="row">
+                <div class="col-xl-12 col-lg-12">
+                    <div class="section-title mb-40 wow fadeInUp delay-0-2s">
+                        <h2>{{ s.resume_heading }}</h2>
+                        <p>{{ s.resume_intro }}</p>
                     </div>
-                </section>
-                <!-- / END HEADER DESIGN AREA -->
-                <!-- START ABOUT DESIGN AREA -->
-                <section id="about" class="about-area">
-                    <div class="container">
-                        <div class="container-inner">
-                            <div class="row align-items-center">
-                                <!-- START ABOUT IMAGE DESIGN AREA -->
-                                <div class="col-lg-5">
-                                    <div class="about-image-part wow fadeInUp delay-0-3s">
-                                        <img src="assets/images/about/me.jpg" alt="About Me" />
-                                    </div>
-                                </div>
-                                <!-- / END ABOUT IMAGE DESIGN AREA -->
-                                <!-- START ABOUT TEXT DESIGN AREA -->
-                                <div class="col-lg-7">
-                                    <div class="about-content-part wow fadeInUp delay-0-5s">
-                                        <h2>
-                                            Azure cloud and systems specialist turning <span>business requirements</span> into <span>secure and reliable IT operations</span>.
-                                        </h2>
-                                        <p>
-                                            I am Raihan Insan Habibi, currently working as an L3 Microsoft Administrator at CloudNow Solutions while pursuing a scholarship degree in Cloud Computing at the International University of Applied Sciences, Germany.
-                                        </p>
-                                        <p>My focus areas include Microsoft Intune, Microsoft 365, Exchange Online, SharePoint Online, Entra ID, Azure infrastructure, security and compliance, migration execution, and technical troubleshooting.</p>
-                                    </div>
-                                </div>
-                                <!-- / END ABOUT TEXT DESIGN AREA -->
-                            </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-10">
+                    <div class="resume-wrapper wow fadeInUp delay-0-2s">
+                        {% for e in experience %}
+                        <div class="resume-box">
+                            <span class="resume-date">{{ e.date_range }}</span>
+                            <h5 class="fw-medium">{{ e.org }}</h5>
+                            {% if e.role %}<span>@ {{ e.role }}</span>{% endif %}
+                            <p>{{ e.description }}</p>
                         </div>
+                        {% endfor %}
                     </div>
-                </section>
-                <!-- / END ABOUT DESIGN AREA -->
-                <!-- START RESUME EXPERIENCE DESIGN AREA -->
-                <div class="resume-area" id="resume">
-                    <div class="container">
-                        <div class="container-inner">
-                            <div class="row">
-                                <div class="col-xl-12 col-lg-12">
-                                    <div class="section-title mb-40 wow fadeInUp delay-0-2s">
-                                        <h2>Education & Experience</h2>
-                                        <p>Hands-on experience supporting enterprise IT operations, cloud platform administration, and migration projects.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-xl-10">
-                                    <div class="resume-wrapper wow fadeInUp delay-0-2s">
-                                        <!-- START SINGLE EXPERIENCE DESIGN AREA -->
-                                        <div class="resume-box">
-                                            <span class="resume-date">Feb 2025 - Present</span>
-                                            <h5 class="fw-medium">CloudNow Solutions, Canada (Hybrid)</h5>
-                                            <span>@ L3 Microsoft Administrator</span>
-                                            <p>Manage Microsoft Intune, Microsoft 365, Exchange Online, SharePoint Online, Entra ID, Azure infrastructure, and technical troubleshooting. Contribute to migration execution, security and compliance, reporting, and sales support.</p>
-                                        </div>
-                                        <!-- / END SINGLE EXPERIENCE DESIGN AREA -->
-                                        <!-- START SINGLE EXPERIENCE DESIGN AREA -->
-                                        <div class="resume-box">
-                                            <span class="resume-date">May 2024 - Oct 2024</span>
-                                            <h5 class="fw-medium">PT Menara Sinar Semesta (Cloudku)</h5>
-                                            <span>@ IT Support and System Administrator</span>
-                                            <p>Delivered 24/7 support, managed ticket operations, and supported 1000+ users. Led intern mentoring in cloud and networking topics, maintained SLA above 90 percent, and supported product launch and upsell activities.</p>
-                                        </div>
-                                        <!-- / END SINGLE EXPERIENCE DESIGN AREA -->
-                                        <!-- START SINGLE EXPERIENCE DESIGN AREA -->
-                                        <div class="resume-box">
-                                            <span class="resume-date">Sep 2022 - Apr 2024</span>
-                                            <h5 class="fw-medium">IKEA Indonesia</h5>
-                                            <span>@ IT Store Support Analyst</span>
-                                            <p>Supported ERP operations using Microsoft Dynamics, maintained green IT audit scores, and helped launch warehouse and store infrastructure by ensuring application, network, security, and hardware readiness.</p>
-                                        </div>
-                                        <!-- / END SINGLE EXPERIENCE DESIGN AREA -->
-                                        <!-- START SINGLE EXPERIENCE DESIGN AREA -->
-                                        <div class="resume-box">
-                                            <span class="resume-date">Sep 2024 - 2027</span>
-                                            <h5 class="fw-medium">International University of Applied Sciences, Germany</h5>
-                                            <span>@ BSc Cloud Computing (Scholarship)</span>
-                                            <p>Pursuing an online degree focused on cloud architecture, infrastructure, and modern IT operations.</p>
-                                        </div>
-                                        <!-- / END SINGLE EXPERIENCE DESIGN AREA -->
-                                    </div>
-                                </div>
-                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if expertise %}
+<section id="services" class="services-area">
+    <div class="container">
+        <div class="container-inner">
+            <div class="row">
+                <div class="col-xl-12 col-lg-12">
+                    <div class="section-title mb-40 wow fadeInUp delay-0-2s">
+                        <h2>{{ s.expertise_heading }}</h2>
+                        <p>{{ s.expertise_intro }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                {% for x in expertise %}
+                <div class="col-lg-4 col-md-4">
+                    <div class="service-item wow fadeInUp delay-0-{{ (loop.index0 % 3) * 2 + 2 }}s">
+                        <div class="content">
+                            <i class="{{ x.icon }}"></i>
+                            <h4>{{ x.title }}</h4>
+                            <p>{{ x.description }}</p>
                         </div>
                     </div>
                 </div>
-                <!-- / END RESUME EXPERIENCE DESIGN AREA -->
-                <!-- START SERVICE DESIGN AREA -->
-                <section id="services" class="services-area">
-                    <div class="container">
-                        <div class="container-inner">
-                            <div class="row">
-                                <div class="col-xl-12 col-lg-12">
-                                    <div class="section-title mb-40 wow fadeInUp delay-0-2s">
-                                        <h2>Core Expertise</h2>
-                                        <p>Practical capabilities I bring to cloud operations, platform reliability, and enterprise IT support.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <!-- START SINGLE SERVICE DESIGN AREA -->
-                                <div class="col-lg-4 col-md-4">
-                                    <div class="service-item wow fadeInUp delay-0-2s">
-                                        <div class="content">
-                                            <i class="ri-global-fill"></i>
-                                            <h4>Microsoft Cloud Administration</h4>
-                                            <p>Microsoft 365, Intune, Exchange Online, SharePoint Online, and Entra ID administration.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- / END SINGLE SERVICE DESIGN AREA -->
-                                <!-- START SINGLE SERVICE DESIGN AREA -->
-                                <div class="col-lg-4 col-md-4">
-                                    <div class="service-item wow fadeInUp delay-0-4s">
-                                        <div class="content">
-                                            <i class="ri-quill-pen-line"></i>
-                                            <h4>Infrastructure and Security</h4>
-                                            <p>Azure infrastructure operations, access control, compliance checks, and security best practices.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- / END SINGLE SERVICE DESIGN AREA -->
-                                <!-- START SINGLE SERVICE DESIGN AREA -->
-                                <div class="col-lg-4 col-md-4">
-                                    <div class="service-item wow fadeInUp delay-0-6s">
-                                        <div class="content">
-                                            <i class="ri-pantone-fill"></i>
-                                            <h4>Support and Automation</h4>
-                                            <p>Technical troubleshooting, migration support, and automation workflows with Python and modern tooling.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- / END SINGLE SERVICE DESIGN AREA -->
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- / END SERVICE DESIGN AREA -->
-                <!-- START CALL TO ACTION DESIGN AREA -->
-                <section class="call-to-action-area">
-                    <div class="container">
-                        <div class="row">
-                            <!-- START ABOUT TEXT DESIGN AREA -->
-                            <div class="col-lg-12">
-                                <div class="call-to-action-part wow fadeInUp delay-0-2s text-center">
-                                    <h2>Need help with Microsoft cloud operations or migration?</h2>
-                                    <p>I am available for cloud administration, migration support, and IT operations consulting.</p>
-                                    <div class="hero-btns">
-                                        <a href="contact.html" class="theme-btn call-to-action-button">Let's Talk <i class="ri-chat-1-line"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- / END ABOUT TEXT DESIGN AREA -->
-                        </div>
-                    </div>
-                </section>
-                <!--  // END CALL TO ACTION DESIGN AREA -->
-                <!-- START FOOTER DESIGN AREA -->
-                <footer class="main-footer">
-                    <div class="footer-bottom pt-50 pb-40">
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-lg-12 text-center">
-                                    <div class="copyright-text">
-                                        <p>
-                                            &copy;Copyright <a href="index.html">Raihan Insan Habibi</a> All
-                                            Rights Reserved.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </footer>
-            </main>
+                {% endfor %}
+            </div>
         </div>
     </div>
-    <!-- / END FOOTER DESIGN AREA -->
-    <!-- START SCROOL UP DESIGN AREA -->
-    <div class="progress-wrap cursor-pointer">
-        <i class="ri-arrow-up-s-line"></i>
-        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
-            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
-        </svg>
-    </div>
-    <!-- / END SCROOL UP DESIGN AREA -->
-    <!-- JQUERY JS -->
-    <script src="assets/js/jquery-3.6.0.min.js"></script>
-    <!-- BOOTSTRAP JS-->
-    <script src="assets/js/bootstrap.min.js"></script>
-    <!-- APPEAR JS -->
-    <script src="assets/js/appear.min.js"></script>
-    <!-- MAGNIFICANT JS -->
-    <script src="assets/js/jquery.magnific-popup.min.js"></script>
-    <!-- SLICK JS-->
-    <script src="assets/js/slick.min.js"></script>
-    <!-- GSAP AND LOCOMOTIV JS-->
-    <script src="assets/js/gsap.min.js"></script>
-    <script src="assets/js/ScrollSmoother.min.js"></script>
-    <script src="assets/js/ScrollTrigger.min.js"></script>
-    <script src="assets/js/smoother-script.js"></script>
-    <!-- NICE SELECT JS-->
-    <script src="assets/js/jquery.nice-select.min.js"></script>
-    <!-- IMAGE LOADER JS-->
-    <script src="assets/js/imagesloaded.pkgd.min.js"></script>
-    <!-- ISOTOPE JS-->
-    <script src="assets/js/isotope.pkgd.min.js"></script>
-    <!--  WOW ANIMATION JS-->
-    <script src="assets/js/wow.min.js"></script>
-    <!-- SCRIPT JS-->
-    <script src="assets/js/script.js"></script>
-</body>
-
-</html>
-
-
+</section>
+{% endif %}
+{% endblock %}

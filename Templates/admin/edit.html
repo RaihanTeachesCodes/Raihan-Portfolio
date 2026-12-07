@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% from "admin/_fields.html" import field %}
+{% block title %}{{ 'Edit' if item_id else 'New' }} {{ spec.singular }}{% endblock %}
+{% block content %}
+<div class="head">
+    <h1>{{ 'Edit' if item_id else 'New' }} {{ spec.singular }}</h1>
+    <div>
+        {% if view_url and data.get('published') %}<a class="btn" href="{{ view_url }}" target="_blank"><i class="ri-external-link-line"></i> View on site</a>{% endif %}
+        <a class="btn" href="{{ url_for('admin.list_items', key=key) }}">Back to {{ spec.label|lower }}</a>
+    </div>
+</div>
+<form method="post" enctype="multipart/form-data" class="form">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {% for f in spec.fields %}{{ field(f, data) }}{% endfor %}
+    <div class="actions sticky">
+        <button class="btn primary">Save</button>
+        <button class="btn" name="then" value="list">Save and go back</button>
+    </div>
+</form>
+{% if item_id %}
+<form method="post" action="{{ url_for('admin.delete_item', key=key, item_id=item_id) }}" class="danger-zone"
+      data-confirm="Delete this {{ spec.singular }}? This can't be undone.">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="btn danger"><i class="ri-delete-bin-line"></i> Delete {{ spec.singular }}</button>
+</form>
+{% endif %}
+{% endblock %}

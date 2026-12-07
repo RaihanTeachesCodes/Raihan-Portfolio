@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block title %}CV{% endblock %}
+{% block content %}
+<h1>CV</h1>
+<div class="card">
+    {% if s.cv_file %}
+    <p>Current CV: <a href="/cv" target="_blank"><b>{{ s.cv_download_name }}</b></a></p>
+    {% else %}
+    <p>No CV uploaded yet, so the "Download CV" button is hidden.</p>
+    {% endif %}
+    <p class="muted">The site always links to <code>{{ request.host_url }}cv</code>, so you can share that address
+        and it will always give your latest CV.</p>
+</div>
+<form method="post" enctype="multipart/form-data" class="form">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <div class="field">
+        <label for="cv">Upload a new CV (PDF)</label>
+        <input id="cv" type="file" name="cv" accept="application/pdf" required>
+        <span class="hint">It replaces the current one right away. Visitors download it with the file name you upload.</span>
+    </div>
+    <div class="actions"><button class="btn primary"><i class="ri-upload-2-line"></i> Upload</button></div>
+</form>
+{% endblock %}

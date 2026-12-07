@@ -1,0 +1,22 @@
+# /etc/systemd/system/portfolio.service
+[Unit]
+Description=Raihan portfolio (Flask via gunicorn)
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/portfolio
+# Content (database, uploaded images, CV) lives here, outside the code, so deploys never touch it.
+Environment=PORTFOLIO_DATA_DIR=/var/lib/portfolio
+StateDirectory=portfolio
+StateDirectoryMode=0750
+ExecStart=/opt/portfolio/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8100 main:app
+Restart=always
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

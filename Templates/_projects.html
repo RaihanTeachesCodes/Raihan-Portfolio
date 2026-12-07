@@ -1,0 +1,30 @@
+{# The project tiles, shared by the homepage and the projects page.
+   Layout as in the original: the first two tiles are wide, the rest are three per row. #}
+{% macro project_grid(projects) %}
+<div class="projects-area" id="portfolio">
+    <div class="custom-icon">
+        <img src="/assets/images/custom/work-scribble.svg" alt="">
+    </div>
+    <div class="container-fluid">
+        <div class="row g-4 portfolio-grid">
+            {% for p in projects %}
+            <div class="col-md-6 {{ 'col-xl-6' if loop.index <= 2 else 'col-xl-4' }} portfolio-item">
+                {% if p.body or p.gallery != '[]' or not p.cover %}
+                <a href="/projects/{{ p.slug }}">
+                {% else %}
+                <a href="{{ p.cover|media }}" class="work-popup">
+                {% endif %}
+                    <div class="portfolio-box">
+                        {% if p.cover %}<img src="{{ p.cover|media }}" alt="{{ p.title }}">{% endif %}
+                        {% if p.category %}<span class="portfolio-category">{{ p.category }}</span>{% endif %}
+                        <div class="portfolio-caption">
+                            <h1>{{ p.title }}</h1>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endmacro %}

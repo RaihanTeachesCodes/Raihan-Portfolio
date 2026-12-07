@@ -1,0 +1,45 @@
+{# One form field, chosen by its type (see portfolio/content.py). #}
+{% macro field(f, data) %}
+{% set v = data.get(f.name, '') %}
+{% set v = '' if v is none else v %}
+<div class="field field-{{ f.type }}">
+    {% if f.type == 'checkbox' %}
+    <label class="check"><input type="checkbox" name="{{ f.name }}" value="1" {{ 'checked' if v|int }}> {{ f.label }}</label>
+    {% else %}
+    <label for="f-{{ f.name }}">{{ f.label }}{% if f.required %} <span class="req">*</span>{% endif %}</label>
+    {% if f.type == 'textarea' %}
+    <textarea id="f-{{ f.name }}" name="{{ f.name }}" rows="3" placeholder="{{ f.placeholder }}" {{ 'required' if f.required }}>{{ v }}</textarea>
+    {% elif f.type == 'richtext' %}
+    <input type="hidden" name="{{ f.name }}" value="{{ v }}">
+    <div class="editor" data-for="{{ f.name }}"></div>
+    {% elif f.type == 'image' %}
+    <div class="image-field">
+        {% if v %}
+        <img src="{{ v|media }}" alt="" class="thumb">
+        <label class="check small"><input type="checkbox" name="{{ f.name }}__remove" value="1"> Remove</label>
+        {% endif %}
+        <input id="f-{{ f.name }}" type="file" name="{{ f.name }}" accept="image/*" {{ 'required' if f.required and not v }}>
+        <span class="hint">{{ 'Choose a file to replace it.' if v else 'JPG, PNG or WebP. It is resized and compressed automatically.' }}</span>
+    </div>
+    {% elif f.type == 'images' %}
+    {% set imgs = v|fromjson %}
+    {% if imgs %}
+    <div class="gallery">
+        {% for img in imgs %}
+        <label class="gallery-item"><img src="{{ img|media }}" alt=""><span><input type="checkbox" name="{{ f.name }}__remove" value="{{ img }}"> Remove</span></label>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <input id="f-{{ f.name }}" type="file" name="{{ f.name }}" accept="image/*" multiple>
+    <span class="hint">You can pick several images at once; they are added to the end.</span>
+    {% elif f.type == 'number' %}
+    <input id="f-{{ f.name }}" type="number" name="{{ f.name }}" value="{{ v }}" {{ 'required' if f.required }}>
+    {% elif f.type == 'date' %}
+    <input id="f-{{ f.name }}" type="date" name="{{ f.name }}" value="{{ v }}">
+    {% else %}
+    <input id="f-{{ f.name }}" type="{{ 'url' if f.type == 'url' else 'text' }}" name="{{ f.name }}" value="{{ v }}" placeholder="{{ f.placeholder }}" {{ 'required' if f.required }}>
+    {% endif %}
+    {% endif %}
+    {% if f.help %}<span class="hint">{{ f.help }}</span>{% endif %}
+</div>
+{% endmacro %}

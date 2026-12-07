@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{% block description %}{{ s.meta_description }}{% endblock %}">
+    <meta name="keywords" content="{{ s.meta_keywords }}">
+    <meta name="author" content="{{ s.full_name }}">
+    <title>{% block title %}{{ s.page_title }}{% endblock %}</title>
+    <link rel="shortcut icon" href="/assets/images/favicon.png" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/assets/fonts/remixicon.css" />
+    <link rel="stylesheet" href="/assets/css/magnific-popup.css">
+    <link rel="stylesheet" href="/assets/css/nice-select.min.css" />
+    <link rel="stylesheet" href="/assets/css/animate.min.css" />
+    <link rel="stylesheet" href="/assets/css/slick.min.css" />
+    <link rel="stylesheet" href="/assets/css/spacing.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="stylesheet" href="/assets/css/content.css">
+</head>
+
+<body>
+    <!-- START PRELOADER AREA-->
+    <div class="preloader">
+        <svg viewbox="0 0 1000 1000" preserveaspectratio="none">
+            <path id="preloaderSvg" d="M0,1005S175,995,500,995s500,5,500,5V0H0Z"></path>
+        </svg>
+        <div class="preloader-heading">
+            <div class="load-text">
+                <span>L</span><span>o</span><span>a</span><span>d</span><span>i</span><span>n</span><span>g</span>
+            </div>
+        </div>
+    </div>
+    <!-- END PRELOADER AREA -->
+    <div id="magic-cursor">
+        <div id="ball"></div>
+    </div>
+    <!-- START MENU DESIGN AREA -->
+    <header class="main-header">
+        <div class="header-upper">
+            <div class="container">
+                <div class="header-inner d-flex align-items-center">
+                    <div class="logo-outer">
+                        <div class="logo">
+                            <a href="/" class="brand-text">{{ s.brand_name }}</a>
+                        </div>
+                    </div>
+                    <div class="nav-outer clearfix mx-auto">
+                        <nav class="main-menu navbar-expand-lg">
+                            <div class="navbar-header">
+                                <div class="mobile-logo"><a href="/" class="brand-text">{{ s.brand_name }}</a></div>
+                                <button type="button" class="navbar-toggle" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                </button>
+                            </div>
+                            <div class="navbar-collapse collapse">
+                                <ul class="navigation clearfix">
+                                    <li{% if page == 'home' %} class="current"{% endif %}><a class="nav-link-click" href="/">Home</a></li>
+                                    <li{% if page == 'about' %} class="current"{% endif %}><a class="nav-link-click" href="/about">About</a></li>
+                                    <li{% if page == 'projects' %} class="current"{% endif %}><a class="nav-link-click" href="/projects">Projects</a></li>
+                                    <li{% if page == 'blog' %} class="current"{% endif %}><a class="nav-link-click" href="/blog">{{ s.blog_heading or 'Blog' }}</a></li>
+                                    <li{% if page == 'contact' %} class="current"{% endif %}><a class="nav-link-click" href="/contact">Contact</a></li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="about-social text-center">
+                        <ul>
+                            {% if s.email %}<li><a href="mailto:{{ s.email }}" aria-label="Email"><i class="ri-mail-line"></i></a></li>{% endif %}
+                            {% if s.phone %}<li><a href="tel:{{ s.phone|tel }}" aria-label="Phone"><i class="ri-phone-line"></i></a></li>{% endif %}
+                            {% if s.linkedin_url %}<li><a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-fill"></i></a></li>{% endif %}
+                            {% if s.github_url %}<li><a href="{{ s.github_url }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-line"></i></a></li>{% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- / END MENU DESIGN AREA -->
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            <main class="main-bg o-hidden">
+                {% block content %}{% endblock %}
+
+                {% block cta %}
+                <section class="call-to-action-area">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="call-to-action-part wow fadeInUp delay-0-2s text-center">
+                                    <h2>{{ s.cta_heading }}</h2>
+                                    <p>{{ s.cta_text }}</p>
+                                    <div class="hero-btns">
+                                        <a href="/contact" class="theme-btn call-to-action-button">{{ s.cta_button or "Let's Talk" }} <i class="ri-chat-1-line"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                {% endblock %}
+
+                <footer class="main-footer">
+                    <div class="footer-bottom pt-50 pb-40">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12 text-center">
+                                    <div class="copyright-text">
+                                        <p>&copy;Copyright <a href="/">{{ s.full_name }}</a> All Rights Reserved.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+    <div class="progress-wrap cursor-pointer">
+        <i class="ri-arrow-up-s-line"></i>
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    <script src="/assets/js/jquery-3.6.0.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/appear.min.js"></script>
+    <script src="/assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="/assets/js/slick.min.js"></script>
+    <script src="/assets/js/gsap.min.js"></script>
+    <script src="/assets/js/ScrollSmoother.min.js"></script>
+    <script src="/assets/js/ScrollTrigger.min.js"></script>
+    <script src="/assets/js/smoother-script.js"></script>
+    <script src="/assets/js/jquery.nice-select.min.js"></script>
+    <script src="/assets/js/imagesloaded.pkgd.min.js"></script>
+    <script src="/assets/js/isotope.pkgd.min.js"></script>
+    <script src="/assets/js/wow.min.js"></script>
+    <script src="/assets/js/script.js"></script>
+</body>
+
+</html>

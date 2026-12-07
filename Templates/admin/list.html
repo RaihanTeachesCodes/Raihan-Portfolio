@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ spec.label }}{% endblock %}
+{% block content %}
+<div class="head">
+    <h1>{{ spec.label }}</h1>
+    <a class="btn primary" href="{{ url_for('admin.edit_item', key=key) }}"><i class="ri-add-line"></i> New {{ spec.singular }}</a>
+</div>
+{% if rows %}
+<table class="table">
+    <thead><tr>{% for col, label in spec.columns %}<th>{{ label }}</th>{% endfor %}<th></th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+        {% for col, label in spec.columns %}
+        <td>
+            {% if loop.first %}<a href="{{ url_for('admin.edit_item', key=key, item_id=r.id) }}">{{ r[col] or '(untitled)' }}</a>
+            {% elif col in ('published', 'featured') %}{% if r[col] %}<span class="pill ok">Yes</span>{% else %}<span class="pill">No</span>{% endif %}
+            {% elif col == 'published_at' %}{{ r[col]|nice_date }}
+            {% else %}{{ r[col] }}{% endif %}
+        </td>
+        {% endfor %}
+        <td class="row-actions">
+            {% if spec.view and r.published %}<a href="{{ spec.view.format(slug=r.slug) }}" target="_blank" title="View on site"><i class="ri-external-link-line"></i></a>{% endif %}
+            <a href="{{ url_for('admin.edit_item', key=key, item_id=r.id) }}" title="Edit"><i class="ri-pencil-line"></i></a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="muted">Nothing here yet.</p>
+{% endif %}
+{% endblock %}
